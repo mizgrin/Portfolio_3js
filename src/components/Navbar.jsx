@@ -5,7 +5,6 @@ import { styles } from '../styles'
 import { navLinks } from '../constants';
 import { socialLinks , contactDetails } from '../constants';
 import { logo, menu, close } from '../assets'
-
 const Navbar = () => {
   const [active, setActive] = useState('Home')
   const [ menuToggle, setToggle ] = useState( false )

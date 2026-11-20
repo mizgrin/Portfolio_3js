@@ -5,7 +5,7 @@ import { styles } from '../styles'
 
 const Hero = () => {
   const downloadCV = () => {
-    window.open('https://drive.google.com/file/d/1xZVvWzy0dTppBRbdoN5240pYwmCKvjCn/view?usp=sharing', '_blank');
+    window.open('https://drive.google.com/file/d/1I2DPJNysgRqmv3tZ_HlN5nsRN1_M_Xc5/view?usp=sharing', '_blank');
   }
   return (
     <section className='relative w-full h-screen mx-auto'>
@@ -14,9 +14,9 @@ const Hero = () => {
             <div className="w-5 h-5 rounded-full bg-neon"></div>
             <div className='w-1 sm:h-80 h-40 neon-gradient'></div>
           </div>
-          <div>
-            <h1 className= { `text-white {${styles.heroHeadText}`}>Namaste , I am <span className={`sm:text-[45px] text-[24px] text-neon  font-bold`}>Mijan Shrestha</span></h1>
-            <p className={`${ styles.heroSubText} text-white mb-3 `}> As a website developer and designer, I specialize in creating engaging sites.</p>
+          <div className='w-50 md:w-1/2 me-10'>
+            <h1 className= { `text-white ${styles.heroHeadText}`}>Namaste , I am <span className={`sm:text-[45px] text-[24px] text-neon  font-bold`}>Mijan Shrestha</span></h1>
+            <p className={`${ styles.heroSubText} text-white mb-3 `}> As a website developer and designer, I specialize in delivering engaging sites.</p>
             <button
               onClick={downloadCV}
               className="bg-transparent border border-neon hover:border-1 hover:opacity-70 transition-all ease-linear text-white font-bold py-2 px-4 rounded"

@@ -15,33 +15,35 @@ const Navbar = () => {
   
     <nav
       className={
-        `${styles.paddingX} flex justify-center lg:justify-between items-center flex-wrap`
+        ` px-2 sm:px-6 flex justify-center lg:justify-between items-center sm:gap-5 gap-6`
       }
     >
-      <Link to = "/" className='flex items-center gap-2' onClick={()=>{
+      <Link to = "/" className='flex item-start sm:items-center gap-2' onClick={()=>{
           setActive('');
           window.scrollTo(0,0)
       }}>
-          <img src= {logo}  alt="Logo" className='w-16 h-16 object-contain'/>
+          <img src= {logo}  alt="Logo" className='w-8 h-8 aspect-square md:w-16 md:h-16 object-contain'/>
           <p className='text-[16px] text-neon font-medium cursor-pointer '>Mijan Shrestha <span className='sm:block hidden font-light text-white '>Website developer and UIUX designer </span></p>
         </Link>
-        <div className='sm:hidden flex flex-1 justify-end item-center'>
-            <img 
+
+        <div className="right-nav-wrap">
+          <div className='md:hidden flex flex-shrink-0 flex-1  justify-end item-center'>
+            <img
               src={menuToggle ? close : menu}
-              alt="menu" 
+              alt="menu"
               className='w-[28px] h-[28px] object-contain cursor-pointer '
               onClick={() => setToggle(!menuToggle)} />
               <div className=
-              {`
-              ${!menuToggle ? "hidden" : "flex"} 
-              p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[200px] z-20 rounded-xl`}>
+                {`
+                ${!menuToggle ? "hidden" : "flex"}
+                p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[200px] z-20 rounded-xl`}>
                 <ul className='list-none flex justify-end items-start flex-col gap-4'>
                     {navLinks.map((link)=>(
-                      <li key={link.id} className={` ${ 
+                      <li key={link.id} className={` ${
                         active === link.title
                       ? "text-neon"
                       :"text-white"
-                      } 
+                      }
                         hover:text-neon text-[16px] font-medium cursor-pointer`}
                         onClick={()=> {
                           setToggle(!menuToggle)
@@ -51,10 +53,9 @@ const Navbar = () => {
                       </li>
                     ))}
                 </ul>
-              </div>
-      </div>
-        <div className="right-nav-wrap">
-            <ul className='flex justify-end gap-5  mb-2 lg:mb-5 flex-wrap'>
+            </div>
+        </div>
+            <ul className='flex justify-end gap-0 sm:gap-5  mb-2 lg:mb-5 flex-wrap'>
             {contactDetails.map(( contact, index) => (
               <li key={contact.title} className='contact__detail flex items-center gap-2' title={contact.title }>
                 <div className="icon-holder w-[25px] h-[25px]">

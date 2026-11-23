@@ -36,7 +36,7 @@ import {
 	hospital,
 	dashboard,
 	news,
-	roomfinder,
+	roomfinders,
 	ecommerce,
 	ingo,
 	chairstation,
@@ -471,7 +471,7 @@ const themesDesign = [
 	},
 	{
 		name: "Room finder template",
-		image: roomfinder,
+		image: roomfinders,
 	},
 	{
 		name: "Hospital or clinic template",

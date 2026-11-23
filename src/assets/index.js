@@ -42,7 +42,7 @@ import empteam from "./projects/empteam.png";
 import bpsmriti from "./projects/bpsmriti.png";
 import aptioswarcade from "./projects/aptioswarcade.png";
 import news from "./projects/newsweb.png";
-import roomfinder from "./projects/roomfinder.png";
+import roomfinders from "./projects/roomfinders.png";
 import dashboard from "./projects/dashboard.png";
 import restaurant from "./projects/food.png";
 import ecommerce from "./projects/clothesecommerce.png";
@@ -104,7 +104,7 @@ export {
 	hospital,
 	dashboard,
 	news,
-	roomfinder,
+	roomfinders,
 	ecommerce,
 	ingo,
 	chairstation,

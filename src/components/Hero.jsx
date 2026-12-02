@@ -14,12 +14,12 @@ const Hero = () => {
             <div className="w-5 h-5 rounded-full bg-neon"></div>
             <div className='w-1 sm:h-80 h-40 neon-gradient'></div>
           </div>
-          <div className='w-50 md:w-1/2 me-10'>
-            <h1 className= { `text-white ${styles.heroHeadText}`}>Namaste , I am <span className={`sm:text-[45px] text-[24px] text-neon  font-bold`}>Mijan Shrestha</span></h1>
-            <p className={`${ styles.heroSubText} text-white mb-3 `}> As a website developer and designer, I specialize in delivering engaging sites.</p>
+          <div className='w-50 md:w-100 me-10'>
+            <h1 className= { `text-white ${styles.heroHeadText}`}>Namaste , I am <span className={`sm:text-[55px] text-[24px] text-neon  font-bold`}>Mijan Shrestha</span></h1>
+            <p className={`${ styles.heroSubText} text-white mb-6 md:w-3/2 `}>  <span className={`text-neon`}> Full Stack Wordpress Developer </span> || Design to Deployment  <br />  Figma, HTML, SCSS, JavaScript , Wordpress || <span className={`text-neon`}> 6+ Years Building Fast, Responsive Websites.</span></p>
             <button
               onClick={downloadCV}
-              className="bg-transparent border border-neon hover:border-1 hover:opacity-70 transition-all ease-linear text-white font-bold py-2 px-4 rounded"
+              className="bg-transparent border border-neon hover:border-1 hover:opacity-70 transition-all ease-linear text-white font-bold py-2 px-4 mt-4 rounded"
             >
               Download My Resume
             </button>

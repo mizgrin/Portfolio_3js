@@ -49,6 +49,11 @@ import ecommerce from "./projects/clothesecommerce.png";
 import ingo from "./projects/internationalorganization.png";
 import chairstation from "./projects/chairecommerce.png";
 import property from "./projects/property.png";
+import everestBiker from "./projects/everestbiker.png";
+import empteamlive from "./projects/empteamlive.png";
+import jobportal from "./projects/jobportal.png";
+import coffeehouse from "./projects/brewinghouseecommerce.png";
+
 import myImage from "./mizan12.png";
 import hospital from "./projects/hospital.png";
 import facebook from "./socialmedia/facebook.png";
@@ -109,6 +114,10 @@ export {
 	ingo,
 	chairstation,
 	property,
+	everestBiker,
+	empteamlive,
+	jobportal,
+	coffeehouse,
 	myImage,
 	facebook,
 	instagram,

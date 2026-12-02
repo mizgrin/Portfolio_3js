@@ -32,6 +32,7 @@ import {
 	bpsmriti,
 	empteam,
 	aptioswarcade,
+	everestBiker,
 	restaurant,
 	hospital,
 	dashboard,
@@ -49,6 +50,7 @@ import {
 	phone,
 	email,
 	property,
+	empteamlive,
 } from "../assets";
 
 export const navLinks = [
@@ -314,7 +316,7 @@ const projects = [
 				color: "green-text-gradient",
 			},
 		],
-		image: empteam,
+		image: empteamlive,
 		source_code_link: "https://empteam.ae/",
 	},
 	{
@@ -464,6 +466,10 @@ const themesDesign = [
 	{
 		name: "Food and Restaurant",
 		image: restaurant,
+	},
+	{
+		name: "Everest Biker Adventure template",
+		image: everestBiker,
 	},
 	{
 		name: "News portal template",

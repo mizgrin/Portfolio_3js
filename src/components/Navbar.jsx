@@ -23,7 +23,7 @@ const Navbar = () => {
           window.scrollTo(0,0)
       }}>
           <img src= {logo}  alt="Logo" className='w-8 h-8 aspect-square md:w-16 md:h-16 object-contain'/>
-          <p className='text-[16px] text-neon font-medium cursor-pointer '>Mijan Shrestha <span className='sm:block hidden font-light text-white '>Website developer and UIUX designer </span></p>
+          <p className='text-[16px] text-neon font-medium cursor-pointer '>Mijan Shrestha <span className='sm:block hidden font-light text-white '> Full-Stack WordPress Developer | Design to Deployment</span></p>
         </Link>
 
         <div className="right-nav-wrap">

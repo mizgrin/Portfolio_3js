@@ -5,7 +5,7 @@ import { styles } from '../styles'
 
 const Hero = () => {
   const downloadCV = () => {
-    window.open('https://drive.google.com/file/d/1I2DPJNysgRqmv3tZ_HlN5nsRN1_M_Xc5/view?usp=sharing', '_blank');
+    window.open('https://drive.google.com/file/d/1ov2JweVgfGOU0bH_1w_0o8pabWCWoyYi/view?usp=sharing', '_blank');
   }
   return (
     <section className='relative w-full h-screen mx-auto'>

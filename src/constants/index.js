@@ -250,7 +250,7 @@ const experiences = [
 		],
 	},
 	{
-		title: "Web Developer",
+		title: "Software engineer - Web Development",
 		company_name: "Outside Design and Tech Studio",
 		company_website: "https://outside.studio/",
 		icon: outside,

@@ -65,7 +65,7 @@ const ProjectCard = ({ index, name, description, tags, image, source_code_link }
 }
 const Works = () => {
   return (
-      <>
+      <section className={`${styles.padding} max-w-8xl mx-auto relative z-0`} id='work'>
         <div variants={textVariant()} className='text-center'>
             <p className={`${styles.sectionSubText}`}>Projects that I have worked on</p>  
             <h2 className={styles.sectionHeadText} >My works </h2>
@@ -84,7 +84,7 @@ const Works = () => {
         <strong className='text-center w-full position-absolute bottom-0 text-white text-[20px] font-bold'>And Many More...</strong>
       </div>
       
-      </>
+      </section>
   )
 }
 

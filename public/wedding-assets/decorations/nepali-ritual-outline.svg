@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 110" fill="none" role="img" aria-label="Traditional Nepali ceremonial diyo and sacred lotus fine-line outline">
+  <!-- Decorative hairline framing curves -->
+  <g stroke="#C6A15B" stroke-width="1.2" stroke-linecap="round" opacity="0.85">
+    <path d="M12 78 H76" />
+    <path d="M184 78 H248" />
+    <path d="M24 84 H68" opacity="0.55" />
+    <path d="M192 84 H236" opacity="0.55" />
+  </g>
+
+  <!-- Central Sacred Hawan / Ceremonial Diyo Lamp -->
+  <g transform="translate(96, 10)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Radiant Flame -->
+    <path d="M34 6 C44 18 46 30 34 40 C22 30 24 18 34 6 Z" stroke="#D97724" stroke-width="1.8" fill="#EBA04D" fill-opacity="0.22" />
+    <path d="M34 18 C39 25 40 32 34 38 C28 32 29 25 34 18 Z" stroke="#A51C30" stroke-width="1.2" fill="#A51C30" fill-opacity="0.14" />
+    <!-- Subtle flame glow rays -->
+    <path d="M34 0 V4 M16 12 L20 15 M52 12 L48 15 M10 26 H15 M53 26 H58" stroke="#C6A15B" stroke-width="1.1" opacity="0.7" />
+    <!-- Traditional Nepali Brass Diyo Bowl -->
+    <path d="M10 44 C10 60 20 68 34 68 C48 68 58 60 58 44 Z" stroke="#641E2B" stroke-width="1.8" fill="#C6A15B" fill-opacity="0.12" />
+    <path d="M6 44 H62" stroke="#C6A15B" stroke-width="2" />
+    <path d="M18 54 Q34 60 50 54" stroke="#A51C30" stroke-width="1.1" opacity="0.75" />
+    <!-- Stand & Base -->
+    <path d="M29 68 L25 80 H43 L39 68" stroke="#641E2B" stroke-width="1.6" />
+    <path d="M18 82 H50" stroke="#C6A15B" stroke-width="2" />
+  </g>
+
+  <!-- Flanking Lotus Buds -->
+  <g transform="translate(46, 52)" stroke="#A51C30" stroke-width="1.2" fill="#C6A15B" fill-opacity="0.14">
+    <path d="M18 22 C12 14 12 6 18 2 C24 6 24 14 18 22 Z" />
+    <path d="M14 22 C6 18 2 14 2 8 C8 10 12 14 14 22" />
+    <path d="M22 22 C30 18 34 14 34 8 C28 10 24 14 22 22" />
+  </g>
+  <g transform="translate(178, 52)" stroke="#A51C30" stroke-width="1.2" fill="#C6A15B" fill-opacity="0.14">
+    <path d="M18 22 C12 14 12 6 18 2 C24 6 24 14 18 22 Z" />
+    <path d="M14 22 C6 18 2 14 2 8 C8 10 12 14 14 22" />
+    <path d="M22 22 C30 18 34 14 34 8 C28 10 24 14 22 22" />
+  </g>
+</svg>

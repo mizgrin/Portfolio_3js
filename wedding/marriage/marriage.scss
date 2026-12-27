@@ -1,0 +1,77 @@
+// ============================================================================
+// Marriage Page Styles (`/marriage`)
+// Strictly scoped under `.wedding-page.marriage-page`
+// ============================================================================
+
+@use '../shared/wedding-common.scss';
+
+.wedding-page.marriage-page {
+  // Subtle marriage-specific warm Sindoor & Cream emphasis
+  .m-hero-card {
+    background:
+      radial-gradient(circle at 50% 8%, #fffdf6 0%, #fff4de 68%, #f8e8c6 100%);
+  }
+
+  .m-paubha-arch {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(320px, 78%);
+    height: 22px;
+    color: var(--w-gold);
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .m-preview-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(226, 201, 146, 0.55);
+    background: rgba(255, 244, 222, 0.08);
+    color: var(--w-gold-light);
+    font-family: var(--w-font-heading);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .m-reception-date {
+    margin: 18px auto 0;
+    padding: 18px 20px;
+    max-width: 390px;
+    border-radius: 6px;
+    border: 1px solid rgba(226, 201, 146, 0.55);
+    background: rgba(72, 18, 28, 0.45);
+
+    &__day {
+      font-family: var(--w-font-heading);
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--w-gold-light);
+      margin: 0 0 4px;
+    }
+
+    &__en {
+      font-family: var(--w-font-names);
+      font-size: clamp(1.55rem, 4.6vw, 2.1rem);
+      font-weight: 700;
+      color: var(--w-cream);
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    &__ne {
+      font-family: var(--w-font-devanagari);
+      font-size: clamp(1.05rem, 3.2vw, 1.28rem);
+      color: var(--w-gold-light);
+      margin: 6px 0 0;
+    }
+  }
+}

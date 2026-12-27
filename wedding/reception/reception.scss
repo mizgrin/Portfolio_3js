@@ -1,0 +1,144 @@
+// ============================================================================
+// Reception Page Styles (`/reception`)
+// Strictly scoped under `.wedding-page.reception-page`
+// More festive, grand, evening-celebration feel with richer maroon & gold.
+// ============================================================================
+
+@use '../shared/wedding-common.scss';
+
+.wedding-page.reception-page {
+  .w-main {
+    background:
+      radial-gradient(circle at 20% 12%, rgba(226, 201, 146, 0.16) 0%, transparent 42%),
+      radial-gradient(circle at 82% 84%, rgba(217, 119, 36, 0.12) 0%, transparent 44%),
+      linear-gradient(180deg, #3c0f18 0%, #5e1a27 32%, #4a141f 74%, #350d15 100%);
+  }
+
+  // Distinct grander reception opening: golden arched double-door reveal
+  .r-opening {
+    background:
+      radial-gradient(circle at 50% 45%, #8a2335 0%, #581622 52%, #350d15 100%);
+  }
+
+  .r-opening-frame {
+    position: relative;
+    width: min(390px, 92vw);
+    padding: 36px 24px 32px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(100, 30, 43, 0.94) 0%, rgba(72, 18, 28, 0.96) 100%);
+    border: 1.5px solid var(--w-gold);
+    box-shadow: 0 28px 64px rgba(18, 4, 7, 0.62), inset 0 0 0 6px rgba(198, 161, 91, 0.18);
+    text-align: center;
+    cursor: pointer;
+    overflow: hidden;
+
+    &__inner-border {
+      position: absolute;
+      inset: 11px;
+      border: 1px solid rgba(226, 201, 146, 0.5);
+      border-radius: 5px;
+      pointer-events: none;
+    }
+
+    &__ne {
+      font-family: var(--w-font-devanagari);
+      font-size: clamp(1.35rem, 4.4vw, 1.75rem);
+      color: var(--w-gold-light);
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    &__bless {
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 244, 222, 0.82);
+      margin: 0 0 12px;
+    }
+
+    &__names {
+      font-family: var(--w-font-names);
+      font-size: clamp(1.9rem, 6vw, 2.55rem);
+      font-weight: 700;
+      color: var(--w-cream);
+      line-height: 1.12;
+      margin: 0;
+    }
+
+    &__amp {
+      display: block;
+      font-style: italic;
+      font-size: 0.82em;
+      color: var(--w-gold-light);
+      margin: 2px 0;
+    }
+
+    &__invite {
+      font-size: 0.94rem;
+      color: rgba(255, 244, 222, 0.9);
+      margin: 14px 0 0;
+      line-height: 1.55;
+    }
+  }
+
+  // Grand golden highlight card for the reception date
+  .r-date-hero {
+    position: relative;
+    max-width: 470px;
+    margin: 26px auto 0;
+    padding: 26px 22px;
+    background:
+      radial-gradient(circle at 50% 0%, #fffdf6 0%, #fff4de 82%);
+    border: 2px solid var(--w-gold);
+    border-radius: 8px;
+    box-shadow: inset 0 0 0 5px rgba(100, 30, 43, 0.08), 0 12px 30px rgba(56, 37, 31, 0.12);
+
+    &__tag {
+      display: inline-block;
+      padding: 3px 14px;
+      border-radius: 999px;
+      background: rgba(165, 28, 48, 0.09);
+      border: 1px solid rgba(198, 161, 91, 0.55);
+      color: var(--w-sindoor);
+      font-family: var(--w-font-heading);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    &__day {
+      font-family: var(--w-font-heading);
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--w-sindoor);
+      font-weight: 600;
+      margin: 0 0 4px;
+    }
+
+    &__en {
+      font-family: var(--w-font-names);
+      font-size: clamp(2rem, 6vw, 2.85rem);
+      font-weight: 700;
+      color: var(--w-maroon);
+      line-height: 1.1;
+      margin: 0;
+    }
+
+    &__rule {
+      width: 84px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--w-gold), transparent);
+      margin: 12px auto;
+    }
+
+    &__ne {
+      font-family: var(--w-font-devanagari);
+      font-size: clamp(1.25rem, 4vw, 1.6rem);
+      font-weight: 600;
+      color: var(--w-sindoor);
+      margin: 0;
+    }
+  }
+}

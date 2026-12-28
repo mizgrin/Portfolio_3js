@@ -392,42 +392,55 @@ export function initSoundToggle(buttonEl, { audioSrc = null } = {}) {
     }
   }
 
-  buttonEl.addEventListener('click', async () => {
+  async function start() {
+    if (isPlaying) return true;
     if (audioSrc) {
       if (!audioEl) {
         audioEl = new Audio(audioSrc);
         audioEl.loop = true;
         audioEl.volume = 0.35;
       }
-      if (!isPlaying) {
-        try {
-          await audioEl.play();
-          isPlaying = true;
-          setButtonUI(true);
-        } catch {
-          showToast('Unable to start audio playback.');
-        }
-      } else {
-        audioEl.pause();
-        isPlaying = false;
-        setButtonUI(false);
+      try {
+        await audioEl.play();
+        isPlaying = true;
+        setButtonUI(true);
+        return true;
+      } catch {
+        return false;
       }
-      return;
     }
 
-    if (!isPlaying) {
-      isPlaying = true;
-      const started = startSynth();
-      if (!started) isPlaying = false;
-      setButtonUI(isPlaying);
-    } else {
+    isPlaying = true;
+    const started = startSynth();
+    if (!started) isPlaying = false;
+    setButtonUI(isPlaying);
+    return isPlaying;
+  }
+
+  function stop() {
+    if (audioSrc) {
+      if (audioEl) audioEl.pause();
       isPlaying = false;
-      stopSynth();
       setButtonUI(false);
+      return;
+    }
+    isPlaying = false;
+    stopSynth();
+    setButtonUI(false);
+  }
+
+  buttonEl.addEventListener('click', async () => {
+    if (!isPlaying) {
+      const ok = await start();
+      if (!ok && audioSrc) {
+        showToast('Unable to start audio playback.');
+      }
+    } else {
+      stop();
     }
   });
 
-  return () => {
+  function cleanup() {
     isPlaying = false;
     stopSynth();
     if (audioEl) {
@@ -438,7 +451,185 @@ export function initSoundToggle(buttonEl, { audioSrc = null } = {}) {
       audioCtx.close().catch(() => {});
       audioCtx = null;
     }
-  };
+  }
+
+  return { start, stop, cleanup };
+}
+
+// ----------------------------------------------------------------------------
+// Password Gate (Client-side gate for static hosting / GitHub Pages)
+// Note: This keeps casual visitors out, but static hosting cannot provide true
+// server-side cryptographic secrecy.
+//
+// Default password: `moonmoon` (case-insensitive, trimmed).
+// To change it, replace the SHA-256 hex hash below or pass `passwordHash`.
+// Generate a hash in terminal:
+//   node -e "import('crypto').then(c => console.log(c.createHash('sha256').update('YOUR_PASSWORD'.trim().toLowerCase()).digest('hex')))"
+// ----------------------------------------------------------------------------
+export const DEFAULT_INVITATION_PASSWORD_HASH =
+  '2f1e5ac101b8cf7ca36002b56a4a482fd388714ad1165ba82ccd63a1735beb54';
+
+async function sha256Hex(text) {
+  const data = new TextEncoder().encode(text);
+  const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+export function initPasswordGate({
+  rootEl,
+  storageKey,
+  passwordHash = DEFAULT_INVITATION_PASSWORD_HASH,
+  title = 'Private Invitation',
+  subtitle = 'Please enter the invitation password to continue.',
+  onUnlock = () => {},
+}) {
+  if (!rootEl) return;
+
+  try {
+    if (window.sessionStorage.getItem(storageKey) === '1') {
+      rootEl.classList.remove('is-gate-locked');
+      onUnlock();
+      return;
+    }
+  } catch {
+    // Ignore storage errors (e.g., strict private browsing)
+  }
+
+  rootEl.classList.add('is-gate-locked');
+
+  const gate = document.createElement('div');
+  gate.className = 'w-gate';
+  gate.setAttribute('role', 'dialog');
+  gate.setAttribute('aria-modal', 'true');
+  gate.setAttribute('aria-labelledby', 'wGateTitle');
+
+  gate.innerHTML = `
+    <svg class="w-gate__mandala w-rotate-slow" aria-hidden="true">
+      <use href="#icon-mandala" />
+    </svg>
+    <div class="w-gate__card">
+      <img
+        class="w-gate__ganesh"
+        src="/wedding-assets/decorations/shree-ganesh.svg"
+        alt="Shree Ganesh auspicious emblem"
+      />
+      <p class="w-gate__mantra">श्री गणेशाय नमः</p>
+      <h2 class="w-gate__title" id="wGateTitle">${title}</h2>
+      <p class="w-gate__subtitle">${subtitle}</p>
+      <form class="w-gate__form" novalidate>
+        <div class="w-gate__input-wrap">
+          <label class="w-sr-only" for="wGatePassword">Invitation password</label>
+          <input
+            class="w-gate__input"
+            id="wGatePassword"
+            type="password"
+            placeholder="Enter password"
+            autocomplete="current-password"
+            required
+          />
+          <button
+            type="button"
+            class="w-gate__toggle"
+            aria-label="Show password"
+            aria-pressed="false"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12Z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </button>
+        </div>
+        <p class="w-gate__error" role="alert" aria-live="polite"></p>
+        <button type="submit" class="w-btn w-btn--primary w-gate__submit">
+          <span>Unlock Invitation</span>
+        </button>
+      </form>
+      <p class="w-gate__note">Shared privately with family and invited guests.</p>
+    </div>
+  `;
+
+  rootEl.appendChild(gate);
+
+  const form = gate.querySelector('.w-gate__form');
+  const card = gate.querySelector('.w-gate__card');
+  const input = gate.querySelector('#wGatePassword');
+  const toggleBtn = gate.querySelector('.w-gate__toggle');
+  const errorEl = gate.querySelector('.w-gate__error');
+  const reduced = prefersReducedMotion();
+
+  window.setTimeout(() => {
+    input.focus({ preventScroll: true });
+  }, 120);
+
+  toggleBtn.addEventListener('click', () => {
+    const showing = input.type === 'text';
+    input.type = showing ? 'password' : 'text';
+    toggleBtn.setAttribute('aria-pressed', String(!showing));
+    toggleBtn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const raw = (input.value || '').trim().toLowerCase();
+
+    if (!raw) {
+      errorEl.textContent = 'Please enter the invitation password.';
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+      return;
+    }
+
+    let enteredHash = '';
+    try {
+      enteredHash = await sha256Hex(raw);
+    } catch {
+      errorEl.textContent = 'Password check is unavailable in this browser.';
+      return;
+    }
+
+    if (enteredHash === passwordHash) {
+      errorEl.textContent = '';
+      input.setAttribute('aria-invalid', 'false');
+      try {
+        window.sessionStorage.setItem(storageKey, '1');
+      } catch {
+        // Ignore storage errors
+      }
+
+      if (reduced) {
+        gate.remove();
+        rootEl.classList.remove('is-gate-locked');
+        onUnlock();
+        return;
+      }
+
+      gsap.to(gate, {
+        opacity: 0,
+        duration: 0.45,
+        ease: 'power2.inOut',
+        onComplete: () => {
+          gate.remove();
+          rootEl.classList.remove('is-gate-locked');
+          onUnlock();
+        },
+      });
+      return;
+    }
+
+    errorEl.textContent = 'Incorrect password. Please try again.';
+    input.setAttribute('aria-invalid', 'true');
+    input.select();
+
+    if (!reduced) {
+      gsap.fromTo(
+        card,
+        { x: -8 },
+        { x: 0, duration: 0.35, ease: 'elastic.out(1, 0.35)' }
+      );
+    }
+  });
 }
 
 // ----------------------------------------------------------------------------

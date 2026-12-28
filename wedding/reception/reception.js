@@ -7,6 +7,7 @@ import './reception.scss';
 import {
   gsap,
   prefersReducedMotion,
+  initPasswordGate,
   initCountdown,
   initShareButton,
   buildGoogleCalendarUrl,
@@ -41,8 +42,10 @@ function initReceptionPage() {
     colors: ['#EBA04D', '#D97724', '#C6A15B', '#E2C992'],
   });
 
-  // Optional background sound (starts ONLY on explicit user click)
-  const cleanupSound = initSoundToggle(soundBtn);
+  // Optional background sound (starts when visitor opens the invitation or clicks Music)
+  const sound = initSoundToggle(soundBtn, {
+    audioSrc: '/wedding-assets/audio/mangaldhun.mp3',
+  });
 
   // Smooth navigation curtain back to /marriage
   initPageTransitions();
@@ -107,6 +110,9 @@ function initReceptionPage() {
     if (hasOpened) return;
     hasOpened = true;
 
+    // Start Mangal Dhun on the visitor's click to open the invitation
+    sound.start();
+
     if (reduced) {
       finishOpening();
       return;
@@ -157,6 +163,14 @@ function initReceptionPage() {
     );
   }
 
+  // Password gate (default: `moonmoon` — change hash in wedding-common.js or pass `passwordHash`)
+  initPasswordGate({
+    rootEl: root,
+    storageKey: 'wedding_unlocked_reception',
+    title: 'Reception Invitation',
+    subtitle: 'Please enter the password to view Mijan weds Punam’s reception invitation.',
+  });
+
   if (envelopeCard) envelopeCard.addEventListener('click', playReceptionOpening);
   if (openPromptBtn) openPromptBtn.addEventListener('click', playReceptionOpening);
   if (skipBtn) skipBtn.addEventListener('click', skipOpening);
@@ -164,7 +178,7 @@ function initReceptionPage() {
   window.addEventListener('pagehide', () => {
     if (openingTl) openingTl.kill();
     cleanupPetals();
-    cleanupSound();
+    sound.cleanup();
     cleanupCountdown();
     cleanupScroll();
   });

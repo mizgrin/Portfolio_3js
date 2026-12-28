@@ -1225,6 +1225,181 @@
     }
   }
 
+  // Password Gate Overlay (sits above opening stage until unlocked)
+  .w-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+    background: radial-gradient(circle at 50% 42%, #7d1f30 0%, var(--w-maroon) 52%, var(--w-maroon-deep) 100%);
+    overflow: hidden;
+
+    &.is-hidden {
+      display: none;
+    }
+
+    &__mandala {
+      position: absolute;
+      width: min(760px, 145vw);
+      height: min(760px, 145vw);
+      color: var(--w-gold);
+      opacity: 0.12;
+      pointer-events: none;
+    }
+
+    &__card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 410px;
+      background: radial-gradient(circle at 50% 0%, #fffdf6 0%, var(--w-cream) 78%);
+      border: 1.5px solid var(--w-gold);
+      border-radius: 10px;
+      padding: clamp(28px, 6vw, 40px) clamp(20px, 5vw, 32px);
+      text-align: center;
+      box-shadow: 0 28px 64px rgba(20, 5, 8, 0.56);
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 9px;
+        border: 1px solid rgba(198, 161, 91, 0.72);
+        border-radius: 5px;
+        pointer-events: none;
+      }
+    }
+
+    &__ganesh {
+      width: 72px;
+      height: auto;
+      margin: 0 auto 6px;
+      display: block;
+    }
+
+    &__mantra {
+      font-family: var(--w-font-devanagari);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--w-sindoor);
+      margin: 0 0 8px;
+    }
+
+    &__title {
+      font-family: var(--w-font-heading);
+      font-size: clamp(1.35rem, 4.2vw, 1.7rem);
+      font-weight: 600;
+      color: var(--w-maroon);
+      margin: 0 0 6px;
+    }
+
+    &__subtitle {
+      font-size: 0.9rem;
+      color: var(--w-brown-muted);
+      margin: 0 0 18px;
+      line-height: 1.55;
+    }
+
+    &__form {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    &__input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    &__input {
+      width: 100%;
+      padding: 12px 44px 12px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--w-gold);
+      background: var(--w-offwhite);
+      color: var(--w-brown);
+      font-family: var(--w-font-body);
+      font-size: 0.98rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+      &::placeholder {
+        color: rgba(101, 76, 66, 0.65);
+      }
+
+      &:focus {
+        outline: none;
+        border-color: var(--w-sindoor);
+        box-shadow: 0 0 0 3px rgba(165, 28, 48, 0.14);
+      }
+
+      &[aria-invalid='true'] {
+        border-color: var(--w-sindoor);
+      }
+    }
+
+    &__toggle {
+      position: absolute;
+      right: 8px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--w-brown-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+
+      svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      &:hover {
+        color: var(--w-sindoor);
+      }
+    }
+
+    &__error {
+      min-height: 1.2em;
+      font-size: 0.83rem;
+      color: var(--w-sindoor);
+      margin: 0;
+      font-weight: 500;
+    }
+
+    &__submit {
+      width: 100%;
+      padding: 12px 20px;
+    }
+
+    &__note {
+      font-size: 0.74rem;
+      color: var(--w-brown-muted);
+      margin: 12px 0 0;
+      opacity: 0.85;
+    }
+  }
+
+  // Hide main invitation behind gate so nothing peeks through while locked
+  &.is-gate-locked {
+    overflow: hidden;
+    height: 100vh;
+    height: 100dvh;
+
+    .w-topbar,
+    .w-main,
+    .w-petals-layer {
+      visibility: hidden;
+    }
+  }
+
   // Couple Portrait Gallery (traditional gold-framed portraits)
   .w-couple-gallery {
     display: flex;

@@ -42,7 +42,7 @@ const Hero = () => {
           <div className="absolute xs:bottom-16 bottom-32 w-full flex justify-center item-center z-20">
               <a href="#work" className='flex flex-col justify-center items-center text-center'>
                 <div className='w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2'>
-                    <motion.dev
+                    <motion.div
                     animate = {{
                       y:[0, 24, 0]
                     }}
